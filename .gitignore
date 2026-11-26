@@ -1,0 +1,13 @@
+node_modules
+dist
+.edgeone/
+.env
+.env.*
+.DS_Store
+.claude/worktrees/
+public/projects/*/film.mp4
+.wrangler
+desk-portfolio-main.zip
+
+# Local Netlify folder
+.netlify

@@ -1,0 +1,65 @@
+{
+  "visual-design": {
+    "poster": [
+      "/projects/visual-design/poster-01.jpg",
+      "/projects/visual-design/poster-02.jpg",
+      "/projects/visual-design/poster-03.jpg",
+      "/projects/visual-design/poster-04.jpg",
+      "/projects/visual-design/poster-05.jpg",
+      "/projects/visual-design/poster-06.jpg",
+      "/projects/visual-design/poster-07.jpg",
+      "/projects/visual-design/poster-08.jpg"
+    ],
+    "illu": [
+      "/projects/visual-design/illu-01.jpg",
+      "/projects/visual-design/illu-02.jpg",
+      "/projects/visual-design/illu-03.jpg",
+      "/projects/visual-design/illu-04.jpg",
+      "/projects/visual-design/illu-05.jpg",
+      "/projects/visual-design/illu-06.jpg",
+      "/projects/visual-design/illu-07.jpg"
+    ],
+    "pack": [
+      "/projects/visual-design/pack-01.jpg",
+      "/projects/visual-design/pack-02.jpg",
+      "/projects/visual-design/pack-03.jpg",
+      "/projects/visual-design/pack-04.jpg",
+      "/projects/visual-design/pack-05.jpg",
+      "/projects/visual-design/pack-06.jpg",
+      "/projects/visual-design/pack-07.jpg"
+    ],
+    "logo": [
+      "/projects/visual-design/logo-01.jpg",
+      "/projects/visual-design/logo-02.jpg",
+      "/projects/visual-design/logo-03.jpg",
+      "/projects/visual-design/logo-04.jpg"
+    ]
+  },
+  "3d": {
+    "3d": [
+      "/projects/3d/3d-01.jpg",
+      "/projects/3d/3d-02.jpg",
+      "/projects/3d/3d-03.jpg",
+      "/projects/3d/3d-04.jpg",
+      "/projects/3d/3d-05.jpg",
+      "/projects/3d/3d-06.jpg",
+      "/projects/3d/3d-07.jpg"
+    ]
+  },
+  "web": {
+    "web": [
+      "/projects/web/web-01.jpg",
+      "/projects/web/web-02.jpg",
+      "/projects/web/web-03.jpg"
+    ]
+  },
+  "video": {
+    "clips": [
+      "/projects/video/clip-01.mp4",
+      "/projects/video/clip-02.mp4",
+      "/projects/video/clip-03.mp4",
+      "/projects/video/clip-04.mp4",
+      "/projects/video/clip-05.mp4"
+    ]
+  }
+}

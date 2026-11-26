@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <rect width="1600" height="1000" fill="#efe9dd"/>
+  <rect x="80" y="80" width="1440" height="840" fill="none" stroke="#3b3a37" stroke-width="3"/>
+  <text x="140" y="250" font-family="Helvetica, Arial, sans-serif" font-size="64" fill="#3b3a37" letter-spacing="4">毕业设计 · 2027</text>
+  <text x="140" y="380" font-family="Helvetica, Arial, sans-serif" font-size="96" font-weight="bold" fill="#3b3a37">基于 ESP32 的</text>
+  <text x="140" y="500" font-family="Helvetica, Arial, sans-serif" font-size="96" font-weight="bold" fill="#d4612f">家电集成控制网关</text>
+  <text x="140" y="620" font-family="Helvetica, Arial, sans-serif" font-size="44" fill="#6b6862">ESP32 · Wi-Fi / MQTT · 红外与继电器控制 · 本地 Web 面板</text>
+  <line x1="140" y1="700" x2="760" y2="700" stroke="#3b3a37" stroke-width="2"/>
+  <text x="140" y="780" font-family="Helvetica, Arial, sans-serif" font-size="40" fill="#6b6862">硬件选型 · 电路搭建 · 功能逻辑设计</text>
+  <g transform="translate(1060,300)">
+    <rect x="0" y="0" width="360" height="260" rx="14" fill="#3b3a37"/>
+    <rect x="24" y="24" width="312" height="212" rx="8" fill="#d9d2c4"/>
+    <g fill="#d4612f">
+      <rect x="70" y="70" width="80" height="26" rx="4"/>
+      <rect x="70" y="120" width="80" height="26" rx="4"/>
+      <rect x="70" y="170" width="80" height="26" rx="4"/>
+    </g>
+    <g fill="#3b3a37">
+      <circle cx="280" cy="83" r="10"/>
+      <circle cx="280" cy="133" r="10"/>
+      <circle cx="280" cy="183" r="10"/>
+    </g>
+  </g>
+</svg>
