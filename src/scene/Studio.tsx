@@ -1,7 +1,16 @@
-import { ContactShadows, Environment, Lightformer, RoundedBox } from '@react-three/drei'
+import { ContactShadows, Environment, RoundedBox } from '@react-three/drei'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { BackSide, MathUtils, Vector3, type Group, type Texture } from 'three'
+import {
+  BackSide,
+  CanvasTexture,
+  EquirectangularReflectionMapping,
+  MathUtils,
+  SRGBColorSpace,
+  Vector3,
+  type Group,
+  type Texture,
+} from 'three'
 import { projects, slidesOf } from '../content/projects'
 import type { Route } from '../route'
 import { sfx } from '../sound'
@@ -20,6 +29,32 @@ import { Typewriter } from './Typewriter'
 // the site's pages.
 
 export type TrayAt = { project: number; slide: number }
+
+// 暖色摄影棚，直接画成一张很小的等距柱状贴图：奶油色顶棚、沙色墙面、
+// 棕色地面，左侧加一块柔和的柔光箱。金属与玻璃因此得到琥珀色反射，
+// 不需要再从网络下载 HDR。
+const warmStudio = (() => {
+  const c = document.createElement('canvas')
+  c.width = 128
+  c.height = 64
+  const g = c.getContext('2d')!
+  const sky = g.createLinearGradient(0, 0, 0, 64)
+  sky.addColorStop(0, '#fff6e6')
+  sky.addColorStop(0.45, '#f3ddbd')
+  sky.addColorStop(0.62, '#d9ba90')
+  sky.addColorStop(1, '#6d4f36')
+  g.fillStyle = sky
+  g.fillRect(0, 0, 128, 64)
+  const key = g.createRadialGradient(30, 24, 2, 30, 24, 28)
+  key.addColorStop(0, 'rgba(255,248,230,0.95)')
+  key.addColorStop(1, 'rgba(255,248,230,0)')
+  g.fillStyle = key
+  g.fillRect(0, 0, 128, 64)
+  const tex = new CanvasTexture(c)
+  tex.mapping = EquirectangularReflectionMapping
+  tex.colorSpace = SRGBColorSpace
+  return tex
+})()
 
 type Props = {
   route: Route
@@ -86,16 +121,11 @@ export function Studio({ route, at, go, begun, onPhoto, onPiano, onNote }: Props
         shadow-camera-near={1}
         shadow-camera-far={14}
       />
-      {/* a studio seen only in reflections and soft fill: no light from the front.
-          Built from lightformers in memory so nothing has to be downloaded
-          before the set can appear. */}
-      <Suspense fallback={null}>
-        <Environment resolution={256} environmentIntensity={0.3}>
-          <Lightformer form="rect" intensity={1.6} position={[-4, 2.5, -0.5]} rotation-y={Math.PI / 2} scale={[3, 4, 1]} />
-          <Lightformer form="rect" intensity={0.8} position={[0, 5, 0]} rotation-x={Math.PI / 2} scale={[6, 3, 1]} />
-          <Lightformer form="rect" intensity={0.25} color="#e8eef8" position={[4, 2, 1]} rotation-y={-Math.PI / 2} scale={[3, 4, 1]} />
-        </Environment>
-      </Suspense>
+      {/* a warm studio seen only in reflections and soft fill: no light from the
+          front. Painted into an equirect texture in code, so the set never waits
+          on a download and the metals keep their warm amber tint instead of
+          going black. */}
+      <Environment map={warmStudio} environmentIntensity={1} />
 
       <Cove />
       {/* 家具从四面八方飞来：左/右/上三个方向，轨迹带明显弧度 */}

@@ -165,7 +165,7 @@ function SlideView({ p, slide, openDetails }: { p: Project; slide: Slide; openDe
       <div className="slide__body">
         <div className={slide.scroll ? 'slide__media slide__media--scroll' : 'slide__media'}>
           {slide.video ? (
-            <video src={slide.video} poster={slide.src} controls autoPlay muted playsInline preload="metadata" />
+            <video src={slide.video} poster={slide.src} controls playsInline preload="none" />
           ) : (
             <img src={slide.src} alt={slide.alt} loading="lazy" decoding="async" />
           )}
