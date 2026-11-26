@@ -13,11 +13,18 @@ export function Intro({ ready, onLights }: Props) {
   const { active, progress } = useProgress()
   const [out, setOut] = useState(false)
   const [gone, setGone] = useState(false)
+  const [stalled, setStalled] = useState(false)
   const lifted = useRef(false)
   const since = useRef(performance.now())
 
+  // 网络不稳时资源可能一直等不到结束，超时后直接放行，避免永远停在 0%
+  useEffect(() => {
+    const t = setTimeout(() => setStalled(true), 12000)
+    return () => clearTimeout(t)
+  }, [])
+
   // 场景首帧出来、资源也加载完，才算 100
-  const loaded = ready && !active ? 100 : Math.min(progress, 99)
+  const loaded = stalled || (ready && !active) ? 100 : Math.min(progress, 99)
   const pct = Math.round(loaded)
 
   useEffect(() => {

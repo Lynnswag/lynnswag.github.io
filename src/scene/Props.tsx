@@ -1,6 +1,6 @@
-import { Billboard, RoundedBox, useGLTF } from '@react-three/drei'
+import { Billboard, RoundedBox } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import {
   AdditiveBlending,
   BackSide,
@@ -9,14 +9,12 @@ import {
   DoubleSide,
   LatheGeometry,
   MathUtils,
-  Mesh,
   Object3D,
   Quaternion,
   TubeGeometry,
   Vector2,
   Vector3,
   type Group,
-  type MeshStandardMaterial,
   type ShaderMaterial,
 } from 'three'
 import { sfx } from '../sound'
@@ -24,63 +22,17 @@ import { rng, woodTexture } from './look'
 import { SET } from './shots'
 
 // Set dressing that is not a page: a clamp lamp clamped to the desk's right
-// edge with a tray of pens below it, a desk plant and a mug. The plant is a
-// Poly Haven scan (CC0, see public/models/CREDITS.md); the rest is modelled
-// here. The lamp switches, the mug rings and the plant nods — the things on
-// the desk you can play with instead of reading.
+// edge with a tray of pens below it, and a mug. Everything here is modelled in
+// code, so the scene never waits on a downloaded model. The lamp switches and
+// the mug rings — the things on the desk you can play with instead of reading.
 
 export function Props() {
   return (
     <>
       <ClampLamp position={SET.clampLamp} rotationY={-Math.PI / 2} />
       <PenTray position={SET.penTray} />
-      <Plant position={SET.plant} rotationY={0.6} />
       <Mug position={SET.mug} />
     </>
-  )
-}
-
-// The plant nods when it is tapped: a few damped swings of the whole thing,
-// with a rustle of leaves, and then it is still again.
-function Plant({ position, rotationY = 0 }: { position: readonly [number, number, number]; rotationY?: number }) {
-  const { scene } = useGLTF('/models/potted_plant.glb')
-  const obj = useMemo(() => scene.clone(), [scene])
-  useShadows(obj)
-  const clock = useThree((s) => s.clock)
-  const g = useRef<Group>(null)
-  const nodAt = useRef(-100)
-  useFrame(() => {
-    const grp = g.current
-    if (!grp) return
-    const t = clock.elapsedTime - nodAt.current
-    const a = t >= 0 && t < 2.2 ? Math.sin(t * 7.5) * Math.exp(-t * 2.4) * 0.15 : 0
-    grp.rotation.z = a
-    grp.rotation.x = a * 0.45
-  })
-  return (
-    <group
-      position={position}
-      rotation-y={rotationY}
-      onClick={(e) => {
-        e.stopPropagation()
-        nodAt.current = clock.elapsedTime
-        sfx.rustle()
-      }}
-      onPointerOver={(e) => {
-        e.stopPropagation()
-        document.body.style.cursor = 'pointer'
-      }}
-      onPointerOut={() => (document.body.style.cursor = '')}
-    >
-      <group ref={g}>
-        <primitive object={obj} />
-      </group>
-      {/* a generous hit area over the pot and the leaves */}
-      <mesh position={[0, 0.16, 0]}>
-        <cylinderGeometry args={[0.13, 0.09, 0.34, 16]} />
-        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-      </mesh>
-    </group>
   )
 }
 
@@ -457,17 +409,6 @@ function PenTray({ position }: { position: readonly [number, number, number] }) 
   )
 }
 
-function useShadows(obj: Object3D) {
-  useLayoutEffect(() => {
-    obj.traverse((m) => {
-      if (m instanceof Mesh && !(m.material as MeshStandardMaterial).transparent) {
-        m.castShadow = true
-        m.receiveShadow = true
-      }
-    })
-  }, [obj])
-}
-
 // A stoneware mug, turned on a lathe: a glazed outside, a darker inside with coffee.
 function Mug({ position }: { position: readonly [number, number, number] }) {
   const body = useMemo(() => {
@@ -588,4 +529,3 @@ void main() {
   gl_FragColor = vec4(uColor, a * 0.7);
 }`
 
-useGLTF.preload('/models/potted_plant.glb')

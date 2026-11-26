@@ -87,9 +87,10 @@ export function Studio({ route, at, go, begun, onPhoto, onPiano, onNote }: Props
         shadow-camera-far={14}
       />
       {/* a studio seen only in reflections and soft fill: no light from the front.
-          It loads on its own, so the set can be built while it arrives. */}
+          Built from lightformers in memory so nothing has to be downloaded
+          before the set can appear. */}
       <Suspense fallback={null}>
-        <Environment files="/env/studio_small_08.hdr" resolution={256} environmentIntensity={0.3}>
+        <Environment resolution={256} environmentIntensity={0.3}>
           <Lightformer form="rect" intensity={1.6} position={[-4, 2.5, -0.5]} rotation-y={Math.PI / 2} scale={[3, 4, 1]} />
           <Lightformer form="rect" intensity={0.8} position={[0, 5, 0]} rotation-x={Math.PI / 2} scale={[6, 3, 1]} />
           <Lightformer form="rect" intensity={0.25} color="#e8eef8" position={[4, 2, 1]} rotation-y={-Math.PI / 2} scale={[3, 4, 1]} />
